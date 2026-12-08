@@ -30,8 +30,10 @@ export RAPIDAPI_KEY=your-rapidapi-key
 
 `domain` accepts a bare domain, a URL (`https://www.example.com/path`) or an email address; subdomains are collapsed to
 the registrable domain for WHOIS. Unregistered domains return `registered: false, available: true` (not an error).
-TLDs without a public RDAP service (for example `.de`, `.io`, `.co`) return HTTP 422 `tld_unsupported` from the WHOIS
-endpoints; DNS lookups work for every TLD.
+TLDs the API has no RDAP endpoint for, such as `.ch`, `.eu`, `.ru`, and `.jp`, return HTTP 422 `tld_unsupported` from the
+WHOIS endpoints; `.ch` is a coverage gap in the API, since its registry does serve RDAP. `.io`, `.me`, and `.ai` return
+HTTP 503 `registry_rate_limited` when the registry answers the API's outbound requests with HTTP 429. DNS lookups work
+for every TLD.
 
 ## Quick start
 
